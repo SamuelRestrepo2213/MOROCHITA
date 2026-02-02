@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Morochita 💝</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #ffb3c6, #ff4d6d);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  font-family: 'Georgia', serif;
+  padding: 20px;
+}
+
+/* ❤️ CORAZONES */
+.heart {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #ff1e56;
+  transform: rotate(45deg);
+  animation: flotar 8s linear infinite;
+  opacity: 0.8;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: #ff1e56;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before {
+  top: -8px;
+  left: 0;
+}
+
+.heart::after {
+  left: -8px;
+  top: 0;
+}
+
+@keyframes flotar {
+  from { bottom: -10%; opacity: 1; }
+  to { bottom: 110%; opacity: 0; }
+}
+
+/* 💌 SOBRE */
+.sobre {
+  position: relative;
+  width: 90%;
+  max-width: 340px;
+  height: 220px;
+  background: #fdfdfd;
+  border-radius: 6px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+.base {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#ffffff, #f1f1f1);
+  border-radius: 6px;
+  z-index: 1;
+}
+
+.tapa {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 170px solid transparent;
+  border-right: 170px solid transparent;
+  border-top: 120px solid #ff758c;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: top;
+  transition: transform 1.2s ease;
+  z-index: 3;
+}
+
+.lado-izq {
+  position: absolute;
+  border-top: 110px solid transparent;
+  border-bottom: 110px solid transparent;
+  border-left: 170px solid #ff8fab;
+  left: 0;
+  z-index: 2;
+}
+
+.lado-der {
+  position: absolute;
+  border-top: 110px solid transparent;
+  border-bottom: 110px solid transparent;
+  border-right: 170px solid #ff8fab;
+  right: 0;
+  z-index: 2;
+}
+
+.texto-sobre {
+  position: absolute;
+  bottom: 18px;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff4d6d;
+  z-index: 4;
+}
+
+.sobre.abierto .tapa {
+  transform: translateX(-50%) rotateX(180deg);
+}
+
+/* 📜 CARTA PAPEL ANTIGUO */
+.carta {
+  display: none;
+  background:
+    linear-gradient(0deg, rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+    repeating-linear-gradient(
+      0deg,
+      #fdf6e3,
+      #fdf6e3 24px,
+      #f7edd0 25px
+    );
+  padding: 30px 25px;
+  max-width: 520px;
+  width: 100%;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 40px rgba(139,94,60,0.25),
+    0 25px 50px rgba(0,0,0,0.45);
+  animation: aparecer 1.5s ease;
+  text-align: center;
+  border: 2px solid #e6d3a3;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.carta h1 {
+  color: #8b5e3c;
+  margin-bottom: 20px;
+}
+
+.carta p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #4a3b2a;
+  margin-bottom: 16px;
+}
+
+/* 📸 FOTOS */
+.fotos {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.fotos img {
+  width: 30%;
+  min-width: 90px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+  transition: transform 0.4s;
+}
+
+.fotos img:hover {
+  transform: scale(1.1);
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 600px) {
+  .carta p {
+    font-size: 16px;
+  }
+
+  .fotos img {
+    width: 45%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for (let i = 0; i < 30; i++) {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 4 + 5) + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- 💌 SOBRE -->
+<div class="sobre" id="sobre">
+  <div class="tapa"></div>
+  <div class="lado-izq"></div>
+  <div class="lado-der"></div>
+  <div class="base"></div>
+  <div class="texto-sobre">Para ti, mi amor 💌</div>
+</div>
+
+<!-- 📜 CARTA -->
+<div class="carta" id="carta">
+  <h1>Para mi morochita 💝</h1>
+
+  <p>
+    No sé en qué momento exacto empezaste a significar tanto para mí,
+    pero pasó… y desde entonces mi corazón te piensa sin pedir permiso.
+  </p>
+
+  <p>
+    En tan poco tiempo lograste llenarme de ilusión,
+    de calma y de ganas de creer en algo bonito,
+    algo que crezca con respeto, cariño y verdad.
+  </p>
+
+  <p>
+    Me encanta quién eres, cómo hablas,
+    cómo sonríes y cómo, sin saberlo,
+    haces que mis días sean mejores solo con existir.
+  </p>
+
+  <p>
+    No prometo ser perfecto,
+    pero sí prometo cuidarte,
+    escucharte y elegirte cada día mientras me lo permitas.
+  </p>
+
+  <p>
+    Gracias por llegar a mi vida,
+    por quedarte y por ser exactamente como eres.
+  </p>
+
+  <p><strong>Con todo mi corazón, Tu morochito 💝</strong></p>
+
+  <div class="fotos">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+  </div>
+</div>
+
+<audio id="musica">
+  <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const sobre = document.getElementById("sobre");
+const carta = document.getElementById("carta");
+const musica = document.getElementById("musica");
+
+sobre.addEventListener("click", () => {
+  sobre.classList.add("abierto");
+  setTimeout(() => {
+    sobre.style.display = "none";
+    carta.style.display = "block";
+    musica.play();
+  }, 1200);
+});
+</script>
+
+</body>
+</html>
